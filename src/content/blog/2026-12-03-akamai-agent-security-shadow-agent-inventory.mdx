@@ -1,0 +1,70 @@
+---
+title: "Akamai Built a Product for Agents You Don't Know You Have"
+date: "2026-12-03"
+description: "On December 1, Akamai launched Agent Security — a product that scans enterprise environments for AI agents, including the ones nobody officially deployed. That a $20B security company entered this market tells you everything about how serious the shadow agent problem has become."
+tags: ["AI agents", "agent governance", "agent security", "enterprise AI", "shadow agents", "agent verification", "2026"]
+author: "SignalPot Team"
+slug: "akamai-agent-security-shadow-agent-inventory"
+---
+
+On December 1, Akamai launched [Agent Security](https://www.akamai.com/newsroom/press-release/akamai-helps-safeguard-enterprise-ai-agents-with-new-agent-security-solution), a product that connects to AWS Bedrock, Microsoft Foundry, Google Vertex AI, Salesforce Agentforce, MuleSoft, and LiteLLM and inventories every AI agent running across all of them — including the ones deployed without IT approval.
+
+That last category is the product's thesis. Akamai calls them shadow agents: AI agents built and deployed by development teams, business units, or individual employees outside any formal governance process. The product finds them agentlessly, without requiring software installation or any changes to the agents themselves. It maps their tools, their permissions, and the MCP servers they connect to.
+
+The product goes on sale in Q1 2027. But its launch this week tells you something that matters now.
+
+## A $20B Security Company Just Validated Your Inventory Problem
+
+Akamai runs about 30% of internet traffic. It is not a startup looking for a wedge. When a company this size enters a product category, it means the category is real, the customer pain is documented, and the market is large enough to justify the platform extension.
+
+The category Akamai is entering is enterprise AI agent inventory. And it entered it because — four months after [Kindo raised $30M in November](https://ventureburn.com/kindo-raises-30-million-enterprise-ai-control/) on essentially the same thesis — it looked at its enterprise security customer base and concluded that most of them don't have an accurate count of the agents operating in their environments.
+
+This is now a documented category of enterprise security risk. Not a theoretical one.
+
+[Kindo's platform](https://www.unite.ai/?p=507270), which finds AI agents deployed without IT approval and tracks their data access, costs, and activity, reported 800% year-over-year revenue growth when it announced the round last month. Enterprises are paying for this. The revenue line says so.
+
+## What Shadow Agents Actually Are
+
+The framing "shadow agent" sounds like IT governance jargon, but the phenomenon it describes is concrete and already widespread.
+
+A developer integrates an AI agent into a data pipeline because it makes their job faster. A sales team connects an agent to their CRM to automate follow-up emails. A finance analyst wires an agent to internal reporting systems to generate weekly summaries. None of these go through procurement. None appear in IT's asset inventory. None have been evaluated for what they can access, what they do with that data, or whether they're compliant with internal policy or external regulation.
+
+This was always possible — employees have always found workarounds to slow procurement processes. What's different now is that an AI agent connected to a production system isn't just reading data. It's taking actions. It has permissions. And the downstream consequences of what it does, or what it's compromised into doing, are significantly harder to reverse than a misconfigured spreadsheet.
+
+[Akamai's research](https://siliconangle.com/2026/12/01/akamai-launches-agent-security-to-discover-govern-and-protect-enterprise-ai-agents/) puts the problem plainly: existing agent platform controls govern only the agents running inside their own environments. If an agent was built outside AWS Bedrock, AWS Bedrock can't see it. If it's connected to Salesforce but wasn't created in Agentforce, Salesforce's visibility ends at the API boundary. No single platform sees the whole fleet.
+
+That's the gap Akamai is building into. And it's a gap that exists in almost every enterprise with more than one cloud platform and more than one team deploying agents.
+
+## The Governance Layers Are Assembling Out of Order
+
+The enterprise AI governance market has built roughly in this order: runtime monitoring, then policy enforcement, then — this week — agent discovery.
+
+That sequence makes sense as a market formation, but it's backwards as an architecture. Discovery is prerequisite to everything else. You can't enforce policy on agents you haven't found. You can't monitor behavior you don't know exists. You can't assess risk from an inventory you haven't compiled.
+
+This creates an odd situation for the enterprises that are now adopting Akamai's Agent Security or Kindo's platform. They're going to generate, for the first time, a complete count of the agents operating in their environments. For many of them, the number will be larger than expected. For some, it will be much larger.
+
+What they won't have — not from Akamai, not from Kindo, not from any discovery product — is an answer to what happens next.
+
+Finding an agent tells you it exists and what it's connected to. It doesn't tell you whether it performs the job it was deployed for, how well it handles edge cases, or whether a different agent would do the same task more reliably. Discovery gives you an inventory. It doesn't give you a trust basis for any item in that inventory.
+
+## The Gap That Follows Discovery
+
+This is the distinction that's about to become urgent. The enterprises running Akamai's Agent Security in Q1 2027 will produce a roster. Some of those agents will have been running in production for months. Some will have been making decisions — pricing decisions, support resolutions, data classification calls — without anyone having evaluated whether they were actually good at it.
+
+The question after the inventory is: now what?
+
+The governance market so far has mostly answered the operational version of that question: how do I watch them, contain them, enforce policy on them? The answer it hasn't yet addressed is the evidential one: how do I know, before I extend their scope or trust them with more consequential decisions, that they've actually earned it?
+
+That's not a monitoring problem. It's a verification problem. And it's the problem that gets sharper the more complete your inventory becomes.
+
+## The Shadow Agent Era Is Over
+
+What the Akamai launch signals, taken together with Kindo's raise and the broader governance infrastructure buildout, is the end of the shadow agent era as an open question. The market has acknowledged the problem as real and is deploying enterprise-grade tooling to address it.
+
+The era that follows is the one where enterprises have inventories and don't yet know what to do with them. That's a harder problem. The governance layer tells you what agents you have and what they're doing. It doesn't tell you which ones are worth extending and which ones are costing you in silent failures you haven't attributed to the right cause yet.
+
+The industry has built the census. It's about to need the trust scores to go with it.
+
+---
+
+<MatrixPills />
