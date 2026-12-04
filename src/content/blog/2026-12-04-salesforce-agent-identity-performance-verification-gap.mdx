@@ -1,0 +1,78 @@
+---
+title: "Salesforce Launched Agent Identity This Week. Performance Verification Didn't Ship With It."
+date: "2026-12-04"
+description: "In 48 hours this week, Salesforce introduced Agent Identity, OpenAI embedded persistent agents into enterprise CRM, and three AI platforms locked in their Salesforce integrations. The infrastructure layer that tells you who your agents are just arrived. The layer that tells you whether they're any good hasn't."
+tags: ["AI agents", "agent identity", "agent verification", "Salesforce", "OpenAI", "enterprise AI", "agent trust", "2026"]
+author: "SignalPot Team"
+slug: "salesforce-agent-identity-performance-verification-gap"
+---
+
+Two things happened within 48 hours this week that most AI coverage covered separately and should have read together.
+
+On December 2, [Salesforce and OpenAI launched ChatGPTforce](https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/), a partnership that embeds Salesforce's CRM data directly into ChatGPT — with voice control, the ability to propose and commit record changes, and OpenAI's Dots agents operating in the background between conversations, continuing work without a human in the loop.
+
+On December 3, [Salesforce announced Agent Identity and Agent Memory as new Agentforce capabilities](https://insiderph.com/salesforce-openai-push-ai-beyond-conversations-into-workflows), shipping to general availability on December 8. Agent Identity gives every Agentforce agent a formal, distinct identity — a registered presence in the platform with scoped access and defined permissions. Agent Memory gives agents shared business context across interactions and across human-to-machine handoffs.
+
+Read separately, the first story is a product partnership. The second is a feature launch.
+
+Read together, they're describing the same structural shift: agents are becoming formal, persistent actors in enterprise software — with names, with permissions, with memory, with jobs that continue after the conversation ends.
+
+## What "Agent Identity" Actually Means
+
+Before this week, an agent operating inside Salesforce was essentially a tool. It ran when invoked, with whatever access its configuration allowed, and that was the extent of its registration in the system.
+
+Agent Identity formalizes what practitioners have been building around manually: each agent is a recognized entity with a credential, a defined permission scope, and an auditable record of its access. The engineering design from Salesforce is precise — the platform treats agent identity as a first-class concept to enable secure interactions within Salesforce and across external systems. That's not marketing language. It's describing a system where you can answer the question "who was this agent and what was it authorized to do?" after the fact.
+
+That question has been unanswerable, or answered only approximately, for most of the enterprise agent deployments built over the last 18 months. Banks have already felt the pressure: JPMorgan, Citi, and Morgan Stanley blocked third-party agents from customer accounts partly because there was no mechanism to verify agent identity before granting access. [Wells Fargo went a different direction](/blog/wells-fargo-agent-liability-authorization-gap) — allow agents, transfer liability to whoever authorized them — and signaled the same underlying problem. Without formal identity infrastructure, the authorization question is unresolvable.
+
+Salesforce's announcement is a platform-level answer to that problem for 150,000 enterprise customers. That's significant infrastructure landing in a week.
+
+## Three AI Platforms Are Now Embedded Into Salesforce
+
+What ChatGPTforce signals, beyond the specific features, is that every major AI platform now treats enterprise CRM integration as table stakes.
+
+[Microsoft's Copilotforce launched November 17](https://news.microsoft.com/source/2026/11/10/ibm-and-microsoft-announce-a-new-ai-agent-platform-designed-for-industry-specific-transformation/), now in public preview. [ChatGPTforce launched December 2](https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/), beta available immediately. Anthropic's Claudeforce is targeting general availability December 14. In less than a month, the three dominant AI platforms have all brokered deep access to Salesforce's data and agent layer.
+
+That convergence means agents are operating inside the most widely-used enterprise AI surfaces simultaneously — and in the case of Dots, [OpenAI's persistent background agents](https://marketchameleon.com/articles/b/2026/12/2/crm-salesforce-openai-chatgptforce-voice-proactive-agents) are working between conversations. No human initiates the next task. The agent continues. Sales briefings are prepared. Records are updated. Pipeline analysis runs.
+
+This is not a demo scenario. It's the stated design.
+
+## Identity Is Necessary. It's Not Verification.
+
+Here's the structural gap that this week's launches expose more sharply than they resolve.
+
+Agent Identity tells you who the agent is and what it's authorized to do. It doesn't tell you whether it's any good at the job.
+
+Those are different questions. The first is an authorization question. The second is a performance question. Enterprise software has solved authorization problems many times. Performance verification for autonomous agents is newer infrastructure, and it hasn't shipped this week.
+
+[Capgemini surveyed 1,100 financial services executives](https://www.capgemini.com/news/press-releases/financial-institutions-accelerate-transition-to-multi-agent-ai-in-drive-for-bottom-line-value/) this past quarter and found 59% of financial institutions are running multi-agent AI in production. Only 5% have institutionalized the capabilities required to actually operate that AI at enterprise scale. Nearly half can't consistently demonstrate returns on the multi-agent deployments they already have running.
+
+The 59%-to-5% gap is not primarily an identity problem. Identity infrastructure would not close it. It's a measurement problem: enterprises don't have a consistent framework for evaluating whether an agent is performing well enough to extend its scope, trust it with more decisions, or verify that the work it completed while nobody was watching was actually correct.
+
+Dots agents working between conversations — preparing briefings, updating records, running analysis in the background — are exactly the scenario where measurement gaps become operational gaps. The agent ran. The briefing is there. Was it right? Did it prioritize correctly? Did it produce a record update that reflects what actually happened, or a plausible-but-wrong summary of it?
+
+The identity layer answers who. The performance layer would answer how well. The industry just shipped the first piece.
+
+## The Architecture That's Coming Into Focus
+
+What this week makes visible is the architecture that enterprise AI is assembling, layer by layer:
+
+The **connectivity layer** — agents talking to systems and to each other. A2A protocol, CRM integrations, cross-platform orchestration. Getting built fast. Mostly done.
+
+The **identity layer** — formally knowing who your agents are and what they can touch. Credential standards, scoped access, permission registries. Getting built now. Shipping this week.
+
+The **performance layer** — knowing whether your agents are good at what they're authorized to do. Behavioral benchmarks, task-specific evaluation, continuous monitoring, comparative verification between agents doing the same job. Not here yet.
+
+The first layer tells you that agents can operate. The second tells you which agents are operating. The third tells you which ones are worth operating.
+
+That third layer is what determines whether the 59% of enterprises running agents eventually closes the gap to the 5% that have them actually working. [ChatGPTforce](https://alphasignal.ai/news/openai-and-salesforce-launch-chatgptforce-to-unite-1-2b-users-with-enterprise) scales the deployment surface. Agent Identity formalizes the registry. Neither answers the question that determines whether persistent, background, name-and-permissioned agents are creating value or quietly degrading the data they're running on.
+
+There's a version of this problem that's already visible. The [Gravitee enterprise AI report](https://techcrunch.com/sponsor/gravitee/ai-agents-just-doubled-inside-the-enterprise-confidence-rose-faster-than-control-did/) found that the number of AI agents inside the average enterprise has roughly doubled in the last four months. Only 19.7% of organizations say all of their agents are fully secured and governed before going live. Agents are scaling faster than the infrastructure to evaluate them.
+
+Agent Identity is a necessary condition for that infrastructure to exist. It's not sufficient. The question that comes after "who is this agent?" — is this agent any good at the job it's being authorized to do? — is still waiting for its platform feature.
+
+That answer requires infrastructure that isn't in this week's announcements. It's the feature the next two years of enterprise AI are building toward.
+
+---
+
+<MatrixPills />
