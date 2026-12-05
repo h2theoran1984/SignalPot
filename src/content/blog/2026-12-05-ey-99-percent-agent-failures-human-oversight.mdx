@@ -1,0 +1,58 @@
+---
+title: "EY's 99% Is the Setup. VentureBeat's 85% Is the Punchline."
+date: "2026-12-05"
+description: "EY just reported that 99% of companies using AI agents have had at least one failure or near miss. Only 6% have the controls to catch and reverse what goes wrong. And the companies most burned by agent failures are the most likely to respond by removing human oversight — not adding it."
+tags: ["AI agents", "agent verification", "enterprise AI", "governance", "reliability", "trust", "agent evaluation", "2026"]
+author: "SignalPot Team"
+slug: "ey-99-percent-agent-failures-human-oversight"
+---
+
+[EY released its Trust in Agentic AI survey this week](https://www.newswire.ca/news-releases/ey-survey-organizations-with-connected-ai-agent-controls-more-likely-to-report-greater-savings-and-to-reinvest-in-growth-838044219.html), conducted with Oxford Economics across hundreds of organizations, and the headline figure is unambiguous: 99% of companies currently using AI agents reported at least one failure or near miss requiring intervention or remediation in the past year.
+
+Ninety-nine percent is not a signal. It is a population.
+
+This number will get cited this week as evidence that agents have a trust problem, that governance is behind the curve, that enterprises are moving faster than their controls allow. All of that is true. But there is a second number, from a [VentureBeat Pulse survey of enterprise AI teams](https://venturebeat.com/ai/85-of-companies-burned-by-an-ai-mistake-are-racing-to-cut-the-humans-who-might-catch-the-next-one), that tells you something the EY headline does not: **85% of companies that were burned by an AI mistake are racing to cut the humans who might catch the next one.**
+
+That is the more important finding. And it explains exactly why the 99% problem is not going to self-correct.
+
+## The 6% Who Actually Have This Under Control
+
+Before getting to the 85%, it is worth understanding the 6%. EY found that only 6% of organizations surveyed had what it called "connected AI agent controls" — systems that combined real-time monitoring, early detection of unauthorized agent behavior, and documented procedures for stopping and reversing incorrect actions.
+
+Six percent. In the year that 99% of their peers had an incident.
+
+[The EY data also found something directly useful](https://runtimewire.com/article/only-6-of-organizations-can-monitor-detect-and-undo-their-ai-agents-ey-finds): organizations in that 6% reported cost and time savings at a 64% rate. Organizations without connected controls reported savings at a 39% rate. EY was careful to frame this as association rather than causation. But the direction is clear. Organizations that can tell whether their agents are working are more likely to have agents that work.
+
+What separates the 6% from the 94% is not primarily model selection or vendor choice or workflow sophistication. It is the unglamorous infrastructure underneath: logs that say what agents did in production, monitoring that alerts on deviation, documented scope against which deviations can be measured, and a rollback path when things go wrong. That infrastructure does not appear in most deployment conversations. It costs money to build. It slows down initial rollout. It does not make a good demo.
+
+## Why Companies That Got Burned Are Removing the Safety Net
+
+Here is the counterintuitive part. When a company's AI agent causes a significant problem, the reasonable expectation is that the company would add oversight. Hire someone to watch the agents more carefully. Slow down deployments. Require human sign-off on higher-stakes decisions.
+
+[VentureBeat's tracking data says the opposite is happening.](https://venturebeat.com/ai/85-of-companies-burned-by-an-ai-mistake-are-racing-to-cut-the-humans-who-might-catch-the-next-one) Companies that experienced an agent failure are more likely, not less, to be on a path toward removing humans from the loop. The apparent reasoning: the failure gets attributed to insufficient automation. The agent failed because a human interrupted it, or the workflow wasn't automated enough to maintain consistency, or manual intervention introduced an error. The lesson companies draw is automate more, faster.
+
+This can be a coherent read of an individual failure, and it is probably right in specific cases. But as a general organizational response to agents failing, it creates a feedback loop that should concern anyone paying attention to the aggregate data: the more agents fail, the stronger the organizational push to reduce the oversight that would catch future failures.
+
+The EY finding that 49% of organizations using agentic AI have not updated their governance frameworks to cover agent-specific risks sits alongside this. It is not that companies are avoiding governance updates because things are going fine. It is that governance updates feel like friction in a cycle where the response to AI failure is more AI, faster.
+
+## The Evaluation Problem Underneath Both Numbers
+
+[VentureBeat's October reliability report](https://venturebeat.com/vb-pulse-agentic-reliability-and-evals-report-october-2026) also documented a finding that connects to the 99% problem at a more structural level: 56% of enterprises still allow AI agents to make changes in production based solely on automated evaluation results. Down from 75% earlier in the year — movement in the right direction — but still a majority of deployers shipping on the basis of evaluations they have independently noted they don't fully trust.
+
+The same data found that organizations with more sophisticated automated checks were nearly twice as likely to report agents that passed pre-release tests and then failed in production: 63%, versus 34% for teams relying on human review. This looks paradoxical until you unpack it. More instrumented organizations are not producing less reliable agents. They are surfacing failures that less instrumented organizations are missing entirely, or attributing to something other than the agent — the user, the data quality, the process.
+
+The measurement problem runs underneath everything. If your agents are failing but your instrumentation doesn't surface those failures, you are in the 94% and you don't know it. The only signal you get is a negative outcome that gets attributed upstream before it registers as an agent failure at all.
+
+## What the Industry Is Actually Building Toward
+
+Take the EY and VentureBeat numbers together and you get an industry at an inflection point it has not yet recognized.
+
+The agent deployment story of 2026 has been defined by capability expansion: agents executing more complex workflows, with more autonomy, touching more consequential decisions. EY's data says 41% of surveyed organizations now let agents make or approve material business decisions. That number has grown every quarter.
+
+The reliability infrastructure has not kept pace. EY's 6% with connected controls. VentureBeat's 56% shipping on automated evals. The post-failure reflex of cutting oversight rather than improving it.
+
+The organizations that will be standing in two years are not the ones that deployed the most agents in 2026. They are the ones that built the measurement infrastructure to tell them, in real time, which agents are working and which ones aren't — and the rollback capability to act on that information. The 6% already know this. The 94% will learn it, the same way the 99% learned the first lesson.
+
+---
+
+<MatrixPills />
