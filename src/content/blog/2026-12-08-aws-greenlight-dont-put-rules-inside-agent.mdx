@@ -1,0 +1,60 @@
+---
+title: "Don't Put Your Safety Rules Inside the Agent. Don't Put Your Benchmark There Either."
+date: "2026-12-08"
+description: "AWS Greenlight launched at re:Invent with a single architectural premise: agents can't be trusted to enforce rules on themselves. That insight goes further than safety policy."
+tags: ["AI agents", "agent governance", "agent verification", "enterprise AI", "benchmarking", "trust", "AWS", "re:Invent 2026"]
+author: "SignalPot Team"
+slug: "aws-greenlight-dont-put-rules-inside-agent"
+---
+
+The re:Invent 2026 session title was explicit: *"Don't Put Your Safety Rules Inside the Agent: How AWS Greenlight Enforces Them From Outside."*
+
+[AWS Greenlight](https://aws.amazon.com/greenlight/) launched in preview on December 1. The premise: enterprises are constraining AI agents by loading rules into the system prompt. That approach fails. An agent that receives its constraints as natural language also receives them as something it can reason over, work around, or simply fail to honor in a complex enough scenario. So AWS built an enforcement engine that sits entirely outside the agent — in a layer the agent cannot read, modify, or bypass. Every tool call routes through it. Calls that break a rule are blocked before execution. The agent never touches the enforcement logic.
+
+This is a significant architectural move. And the logic behind it goes further than safety policy.
+
+## The Problem With Trusting Agents to Police Themselves
+
+The conventional approach to agent governance is to load the agent with instructions. "Don't access files outside this directory." "Don't send emails to external parties." "Only process approved transaction amounts." Then observe outputs and hope the agent internalized the constraint.
+
+This fails for the same reason it would fail with a human employee whose only accountability mechanism is the original onboarding document. If the only record that someone was told not to do something is the initial instruction, and you have no independent mechanism to verify compliance, you don't have a governance framework. You have a list of instructions and a hope.
+
+[AWS's Greenlight page](https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents) describes a different model. Rules are written in Dogwood, an open-source policy language that extends AWS's Cedar authorization framework. Those rules are compiled by an automated reasoning engine that can mathematically verify whether a given action is permitted before it executes. The enforcement lives outside the agent harness — not in the system prompt, not in the context the agent reasons over. The agent sees tool results. It doesn't see the policy engine that decided whether to allow the tool call.
+
+[IEEE Spectrum's coverage](https://spectrum.ieee.org/aws-greenlight-formal-logic-agents) notes that Dogwood uses formal logic, meaning policy checks are proofs, not pattern matching. [TechRepublic reported](https://www.techrepublic.com/article/news-aws-greenlight-ai-agent-rules/) that AWS engineer Marvin Theimer acknowledged the honest limits: Greenlight can only prove what the specified rules cover. If you haven't written a rule for a scenario, Greenlight won't stop it. The enforcement is as complete as the policies a company actually writes.
+
+That caveat matters, but it describes real infrastructure rather than aspirational safety theater.
+
+## What re:Invent Tells You About Where This Is Going
+
+The fact that Greenlight was a keynote announcement — not a whitepaper, not a research preview — signals that AWS has already sold it. The named early adopters include Delta Air Lines, Datadog, ServiceNow, and Salesforce. These are organizations running agents in production at real scale, signing up for external enforcement because they've already run into the ceiling of relying on agents to govern themselves.
+
+[The Agentic Review reported](https://theagenticreview.com/articles/2026-12-04-aws-puts-mathematically-checked-rules-outside-ai-agents-with-greenlight/) that one design principle was making rule violations technically impossible to execute, not just labeled impermissible. If a tool call breaks a constraint, it doesn't generate an error the agent can try to route around. It doesn't execute. That's a qualitatively different enforcement posture than a guardrail written into the prompt.
+
+[Superpower Daily noted](https://superpowerdaily.com/posts/aws-opens-greenlight-preview-to-enforce-rules-outside-ai-agents) that multi-agent support and deeper integration with AWS Context remain future work. The current preview covers single-agent enforcement. But the architectural direction is clear.
+
+## The Extension AWS Doesn't Make
+
+Here's the part that follows directly from Greenlight's premise, but that AWS doesn't argue: if agents can't be trusted to police their own safety constraints, they also can't report their own performance.
+
+This is not a criticism of a specific agent. It's a structural point. An agent that hallucinates, drifts, or degrades doesn't know it's happening. The performance data you'd need to catch that — accuracy rates, failure modes, consistency under varied conditions — doesn't exist inside the agent. You can't ask the agent how it's doing and get a reliable answer. The agent that's silently failing is indistinguishable, from inside its own context, from one that's working.
+
+The same logic that justified moving safety enforcement outside the agent applies here: performance verification has to happen externally, with its own instrumentation, its own test harness, and its own independence from the agent being measured. If an agent passes your external verification suite, you have something you can act on. If you're relying on what the agent or its vendor reports, you have instructions and hope — same as before Greenlight.
+
+This is why externally verified benchmarks aren't academic. They're the performance equivalent of Greenlight's policy engine: an independent layer the agent can't report into, manipulate, or override. The benchmark that runs inside the vendor's own infrastructure, against test sets the vendor curates, evaluated by metrics the vendor defines, is a system prompt rule with better marketing.
+
+## The Architecture Is Converging
+
+The past several months of enterprise AI deployment have produced a string of signals that all point the same direction. [Wells Fargo's updated terms of service](/blog/wells-fargo-agent-liability-authorization-gap) made agent authorization a legal liability question — once you authorize an agent, you own what it does. [The UK's Competition and Markets Authority confirmed this week](https://aiagentsdirectory.com/news/ai-agents-news-brief-december-5-2026) that consumer protection law applies to AI agents. [Capgemini's World Cloud Report](/blog/capgemini-financial-multiagent-ai-5-percent-working) showed that 59% of financial institutions are running multi-agent AI and only 5% have it institutionalized.
+
+Greenlight is a piece of the same picture. The industry is collectively arriving at the same architectural conclusion: you cannot rely on what's inside the agent to govern the agent. Safety constraints, authorization records, performance evidence — they all need to live outside, with their own independence from the system they're watching.
+
+AWS has started with safety. That's the right starting point; uncontrolled actions in production is the most immediate risk. But the same reasoning applies to whether the agent is any good, and whether it stays good as your production environment evolves, your data shifts, and the model underneath it gets updated without warning.
+
+The organizations that treat "this agent was benchmarked before deployment" as a sufficient answer to that question are making the same mistake as organizations that put their safety rules in the system prompt. It satisfies a process check. It doesn't give you a governance framework.
+
+Greenlight is the safety layer getting its own external enforcement infrastructure. The performance layer needs the same treatment. The architecture is the same. The urgency is the same. The only difference is that one of them has a re:Invent keynote behind it.
+
+---
+
+<MatrixPills />
