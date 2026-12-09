@@ -1,0 +1,58 @@
+---
+title: "AWS Built a Service That Assumes the Agent Will Lie. That's Progress."
+date: "2026-12-09"
+description: "At re:Invent this week, AWS launched Greenlight with a core architectural premise: AI agents cannot be trusted to enforce their own behavioral constraints. After years of 'just prompt it not to do bad things,' the cloud layer is finally encoding that assumption into infrastructure."
+tags: ["AI agents", "agent governance", "agent trust", "AWS", "enterprise AI", "agent verification", "re:Invent", "2026"]
+author: "SignalPot Team"
+slug: "aws-greenlight-agent-rules-outside"
+---
+
+The session title at re:Invent this week said it plainly: ["Don't Put Your Safety Rules Inside the Agent: How AWS Greenlight Enforces Them From Outside."](https://builder.aws.com/content/3MugioolAuokD5tfVTxBwYY9iBk/aws-reinvent-2026dont-put-your-safety-rules-inside-the-agent-how-aws-greenlight-enforces-them-from-outside)
+
+That's not a session title. That's a thesis statement. And it marks a turning point in how the enterprise AI industry is building governance infrastructure.
+
+[AWS Greenlight](https://www.techrepublic.com/article/news-aws-greenlight-ai-agent-rules/) is a new service, announced in preview at re:Invent, that enforces behavioral constraints on AI agents from the cloud layer rather than from inside the agent itself. The rules are written in Dogwood, an open-source policy language that extends AWS's Cedar authorization framework. Those rules can be derived from existing procedures, security standards, and observed agent behavior. After deployment, Greenlight watches agent activity and proposes new rules for teams to approve. [Delta Air Lines is an early customer.](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates) Pricing and general availability haven't been announced.
+
+The technical specifics are interesting. The underlying principle is more important.
+
+## The Old Model Was "Prompt It Not To"
+
+For most of the enterprise AI deployment wave, behavioral constraints have lived inside the agent. Tell it what it can and can't do in the system prompt. Train it to refuse certain categories of action. Trust that the model's instruction-following will hold when the edge cases arrive. The agent is both the actor and the enforcer of its own limits.
+
+This worked poorly in ways that were predictable. Models don't follow instructions uniformly under distribution shift. Edge cases the prompt never contemplated arrive constantly in production. A sufficiently adversarial input — or just an unusual one — can erode the guardrails the system prompt was supposed to hold. And when the agent fails to stay within scope, there's often no clean signal that it happened, because the constraint violation and the action are both inside the agent's output.
+
+What AWS is building is different in kind, not just degree. Constraints live outside the agent entirely, enforced at the infrastructure layer. The agent never had access to modify them. If the agent's output violates a Greenlight policy, the action doesn't execute — not because the agent refused, but because the cloud layer blocked it before it reached anything.
+
+One [analysis noted](https://futurumgroup.com/insights/aws-reinvent-2026-puts-aws-in-every-layer-of-the-ai-stack/) that raw HTTP requests can still escape Greenlight's generated checks, and that auto-proposed rules may not resolve every ambiguity. Greenlight isn't a complete solution. It is a commitment to a correct architectural principle that the enterprise AI industry has been avoiding.
+
+## Why the Industry Avoided It
+
+The enforcement-from-outside model has been understood as the right approach for a long time. The reason it wasn't built sooner isn't ignorance — it's that building it is harder than putting rules in a system prompt, and enterprise AI teams were under pressure to ship agents, not to build the governance layer those agents needed.
+
+There's also a commercial incentive problem. Vendors that promote "trust the model's instruction-following" are protecting a deployment pattern that works well enough to close deals. External enforcement is infrastructure no single vendor profits from directly, so no single vendor funded it at scale. What changed is that [incidents accumulated](https://www.theregister.com/security/2026/07/02/smooth-ai-criminal-drives-first-end-to-end-agentic-ransomware-attack/5266073), governance conversations with regulators happened, and board-level liability questions moved from theoretical to real. At that point the cloud vendor that ships external enforcement infrastructure first has a governance story to sell. That's where AWS is now.
+
+## The Two Things Greenlight Answers — and the One It Doesn't
+
+Greenlight sits alongside two other pieces of [AWS's emerging agent governance stack](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates): IAM for agents, which gives each agent its own cloud identity, and AWS Assurance, which captures audit evidence across agent activity.
+
+Together those three layers answer three questions enterprises need answered: who is this agent, what is it currently allowed to do, and did its actions stay within that scope?
+
+Those are the right questions. They're also not the first question. The first question — the one that determines whether you should provision the agent, give it an identity, and start accumulating audit logs at all — is different: does this agent perform reliably enough at the tasks you're deploying it for?
+
+External enforcement limits what a misbehaving agent can do in production. It doesn't tell you which of two candidate agents handles your actual workload better. It doesn't tell you that the agent your vendor benchmarked on a public dataset will hold those numbers on your domain-specific edge cases. It doesn't tell you that the agent you deployed in Q3 is still performing at the level it was at launch.
+
+The enterprise AI sector is building governance infrastructure in reverse — from runtime incidents backward toward the foundations. Identity first, then enforcement. What comes upstream of both — pre-deployment verification, continuous performance benchmarking, the capability audit before you decide what an agent is allowed to do — is still mostly an exercise left to the enterprise, and most enterprises aren't running it.
+
+## The Architecture Is Correct
+
+The session title is worth repeating: don't put your safety rules inside the agent.
+
+That principle — the agent is not the trust layer — deserves to be a design default, not a special configuration. It applies to runtime enforcement, which is what Greenlight addresses. It also applies to performance claims, capability assessments, and the selection decisions that happen before an agent gets its first IAM identity.
+
+You can't trust the agent to enforce its own constraints at runtime. You also can't trust the vendor to tell you accurately what the agent can do before deployment. Both claims require external verification — one at runtime, one before you ship.
+
+AWS built the runtime half. That's real progress. The pre-deployment half is still the enterprise's problem to solve.
+
+---
+
+<MatrixPills />
