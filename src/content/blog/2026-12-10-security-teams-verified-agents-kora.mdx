@@ -1,0 +1,60 @@
+---
+title: "Security Teams Won't Accept AI Agents Without Proof. The Rest of Enterprise Is About to Learn the Same Lesson."
+date: "2026-12-10"
+description: "Kora Security just raised $20 million on a simple premise: security teams won't deploy an AI agent that hasn't been independently verified first. That standard — evaluate before deploy, monitor continuously, stay accountable for behavioral drift — sounds obvious. The question is why the rest of enterprise AI isn't there yet."
+tags: ["AI agents", "agent verification", "cybersecurity", "enterprise AI", "agent deployment", "benchmarking", "2026"]
+author: "SignalPot Team"
+slug: "security-teams-verified-agents-kora"
+---
+
+Security is the first enterprise domain where the standard commercial pitch for AI agents — deploy it, it'll improve over time — has found a buyer who says no.
+
+[Kora Security launched on December 7, 2026](https://siliconangle.com/2026/12/07/kora-security-launches-with-20m-to-build-and-run-ai-agents-for-security-teams/) with $20 million in seed funding to build, run, and maintain AI agents for enterprise security teams. The seed round was led by Team8 and Striker. The company embeds forward-deployed engineers inside client organizations — not to hand over software, but to stay and operate it. What sets Kora apart isn't the agent technology. It's the deployment model: every agent, and every change to any agent, must pass a full evaluation suite before it touches a live security workflow. No exceptions.
+
+[One phishing triage agent resolved 74% of alerts without human escalation, saving analysts more than 300 hours per week.](https://fortune.com/press-releases/kora-security-launches-20-million-seed-funding-applied-ai-partner-2026-12-07/) A vulnerability remediation agent patched 502 third-party library vulnerabilities in a few weeks and brought detection-to-patch time under six hours. These are company-reported figures — take them with appropriate skepticism — but the structure of the claims tells you something important: security teams aren't accepting "it improved alerting generally." They're measuring specific outcomes against specific baselines, before and after.
+
+That's not standard practice in enterprise AI. It's about to become a requirement everywhere.
+
+## Why Security Buyers Said No First
+
+The conventional enterprise AI sale runs roughly like this: deploy the agent in a low-stakes workflow, let it accumulate data, evaluate its performance informally over six months, then gradually expand its scope. This works as a go-to-market strategy. It doesn't work in security.
+
+Security workflows don't have a low-stakes layer. A phishing triage agent that dismisses a real credential harvesting attempt isn't making a suboptimal call you can refine next quarter. A vulnerability remediation agent that patches the wrong package — or patches the right one incorrectly — is creating a new attack surface. The cost of an unverified agent in security doesn't average out across a fleet of decisions. It concentrates in the worst-case outcome.
+
+Security teams understand this intuitively because they've spent decades thinking about failure modes. They know that "this tool is probably fine" is not a risk posture. When AI agents showed up at the security perimeter — and they're arriving fast, [as AI-powered attack tooling proliferates in parallel with defensive agent deployments](https://scworld.com/brief/kora-security-launches-with-20-million-dollars-to-deploy-enterprise-ai-agents) — security buyers applied the same standard they'd apply to any other system with privileged access to their infrastructure: prove it works before it gets in.
+
+Kora's model — evaluate, deploy, monitor, repeat — isn't a differentiator. It's the minimum viable answer to that standard.
+
+## The Verification Infrastructure Is the Product
+
+There's something important about Kora's commercial structure that's easy to miss in the launch coverage. The company is not selling security agents. It is selling the ongoing operation of security agents, by engineers who built those agents and maintain evaluation standards for them continuously.
+
+This is a different business from an agent vendor. An agent vendor ships a product and measures its success by adoption. Kora ships a service and measures its success by whether the agents keep working — which requires continuously checking that they still work. The embedded engineer model exists because that's what continuous evaluation requires: someone who stays accountable for agent behavior after deployment, not just before it.
+
+That's expensive. It's also the reason why investors backed a company built around that model at seed stage.
+
+[The enterprise AI governance market has been moving in this direction for months.](https://investors.broadcom.com/news-releases/news-release-details/broadcom-unveils-agentminder-enterprise-solution-ai-agent) Broadcom launched AgentMinder in August 2026 to verify agent identities and authorize actions before they reach enterprise systems. IBM's watsonx Orchestrate shipped an AgentOps layer for behavioral monitoring. What Kora is doing in security is what these platforms are attempting to provide as infrastructure: a controlled, auditable record of what agents are authorized to do and evidence that they do it.
+
+The difference is Kora is doing it in a vertical with zero tolerance for behavioral drift, which means they're building that verification stack under real operating pressure. The lessons from that environment don't stay in security.
+
+## The Same Problem Is Everywhere
+
+[Capgemini's most recent enterprise AI survey](https://www.capgemini.com/news/press-releases/financial-institutions-accelerate-transition-to-multi-agent-ai-in-drive-for-bottom-line-value/) found that 59% of financial institutions are running multi-agent AI, but only 5% have institutionalized the capabilities to operate it reliably at enterprise scale. The gap between those two numbers — 59% running, 5% verified — is the same gap Kora is closing in security. It just hasn't become commercially visible in finance, healthcare, or manufacturing yet, because those sectors haven't faced the same forcing function.
+
+They will. The forcing functions are accumulating: bank liability clauses that require proof of authorized agent behavior. Regulatory frameworks that are starting to treat agent actions as auditable organizational decisions. Insurance markets that will eventually price AI deployments against behavioral control records, not just vendor certifications.
+
+None of that is fully mature yet. But the trajectory is clear, and security is running six months ahead of it — because security buyers demanded the standard first, and the market responded with $20 million in capital to build it.
+
+## What This Actually Signals
+
+Kora Security is not unique in its positioning. It's early. The interesting data point isn't the seed round — it's the buyer behavior that made it investable. Security teams, in live production environments, with real infrastructure at risk, looked at the standard enterprise AI deployment model and said: we need to know it works before it touches our systems, and we need to keep knowing that it works after it does.
+
+That's not a security-specific preference. That's a sensible requirement for any system with real authority over real workflows. The reason it surfaced in security first is because security practitioners have the vocabulary to name the gap — an agent that hasn't been verified against adversarial conditions is an uncontrolled variable with privileged access — and the institutional standing to make it a purchasing condition.
+
+Watch for the same language to appear in procurement cycles for financial agents, healthcare workflow agents, and supply chain agents over the next twelve months. The question will stop being "does this agent work in a demo?" and start being "what does the evaluation record show, and who maintains it?"
+
+The enterprises that can answer that question before they deploy are in a different position from those that have to answer it after something goes wrong. Kora just found buyers who already know which side they want to be on.
+
+---
+
+<MatrixPills />
