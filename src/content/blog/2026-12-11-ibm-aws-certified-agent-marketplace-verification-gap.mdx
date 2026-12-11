@@ -1,0 +1,70 @@
+---
+title: "IBM and AWS Just Launched a Certified Agent Marketplace. What Does 'Certified' Mean?"
+date: "2026-12-11"
+description: "IBM and AWS announced a joint transformation group this week with 6,000 pre-built agents headed for AWS Marketplace — each one 'certified.' The announcement is real progress. The word 'certified' is doing more work than it's being asked to explain."
+tags: ["AI agents", "enterprise AI", "agent verification", "IBM", "AWS", "agent marketplace", "benchmarking", "2026"]
+author: "SignalPot Team"
+slug: "ibm-aws-certified-agent-marketplace-verification-gap"
+---
+
+On December 9, IBM and AWS [announced the IBM AWS Transformation Group](https://newsroom.ibm.com/2026-12-09-ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks) — a joint consulting and engineering venture aimed at deploying enterprise AI agents at scale. The headline is the first in this market to come with a word that buyers have been waiting for: *certified*.
+
+IBM is bringing its 6,000 pre-built agents from Process Studio into the partnership, with plans to distribute them through AWS Marketplace. Each agent will carry IBM's certification mark. Each will be built on Amazon Bedrock and AgentCore, with enterprise-grade security and governance baked in.
+
+The question the announcement doesn't answer is the most important one: certified against what?
+
+## Certification Is a Process, Not a Verdict
+
+When IBM says "certified agent," they mean certified by IBM. The process covers what you'd expect from an enterprise vendor at this scale: security controls, governance capabilities, compliance with IBM's quality standards. That's a real bar. IBM Consulting holds 24,000 AWS certifications and 38 AWS Competencies — when IBM certifies something, there's real infrastructure behind that word.
+
+But enterprise-grade security certification answers a specific set of questions. Does this agent handle credentials safely? Does it integrate with identity and access management? Can it be governed and audited? Those are access and compliance questions.
+
+The question it doesn't answer: *does this agent actually do the job?*
+
+Performance and security are related but distinct properties. An agent can pass every security certification on record and still produce inaccurate results, fail under edge cases, or deliver consistent output 70% of the time and unpredictable output the other 30%. Security certification tells you the agent runs safely. It doesn't tell you whether it runs well.
+
+## The App Store Problem
+
+The IBM-AWS Marketplace is essentially applying the app store model to enterprise agents. You browse a curated catalog. Listings have been reviewed and approved. The platform's credibility attaches to each listing. This reduces friction and risk compared to evaluating dozens of individual vendors independently.
+
+App stores work. The curated platform model solved real distribution and security problems at scale.
+
+But app stores don't certify that apps perform well. They certify that apps are safe to run. User reviews, independent benchmarks, and direct testing fill the gap between "this app passed our review process" and "this app does what it claims." For consumer software, the cost of a bad app download is low enough that discovering problems through use is acceptable.
+
+For an enterprise agent running payroll, flagging regulatory exceptions, or summarizing financial disclosures — the cost of discovering performance problems through production use is not acceptable. The gap between "certified to run" and "verified to perform" is exactly the gap enterprise buyers need to close before deployment, not after.
+
+## 6,000 Agents Is an Inventory, Not a Verified Fleet
+
+IBM's Process Studio catalog of 6,000 agents is substantial. It also raises a question the IATG announcement doesn't address: what do we actually know about the performance distribution across those 6,000 agents?
+
+[In October, IBM deployed identity infrastructure through HashiCorp Vault](https://newsroom.ibm.com/2026-10-27-ibm-introduces-identity-and-control-for-ai-agents,-securing-frontier-intelligence-for-the-enterprise) that gives each agent a cryptographic identity, scoped credentials, and centralized revocation. That was the right foundation — you can't govern what you can't identify. The IATG distribution layer is the logical next step.
+
+What comes between those two? The performance layer. The question that sits upstream of "how do we deploy this agent securely" and downstream of "which agent should we pick." For any given workflow, in an enterprise's specific environment, against the edge cases their operations actually surface — which of the available agents handles it reliably, and what does the accuracy distribution look like?
+
+A marketplace of 6,000 certified agents without independent performance benchmarks is a very long list of vendor-asserted claims, each with IBM's governance seal on top. That's better than the same list without the governance seal. It's not a selection framework.
+
+## What the Enterprise Buyer Needs to Ask
+
+When you encounter a "certified" agent in the IBM-AWS Marketplace, the right questions are:
+
+**What task was it certified for?** Not the category — the specific task. "Financial data extraction" is too broad. "Extracting quantity adjustments from CPG trade deal PDFs with handwritten annotations" is an actual use case.
+
+**Against whose edge cases?** IBM's internal test suite or yours? If it's theirs, those results are interesting but not predictive of your environment.
+
+**What does failure look like?** Accuracy at the 85th percentile is a different conversation than accuracy at the 15th. Know the distribution, not just the median.
+
+**How does it compare to the alternatives?** A marketplace creates a comparison surface. Independent benchmarks are what let you use it. If two certified agents handle the same task category and you have no head-to-head performance data, you're picking by price and brand — which is how you bought software in 2015, not how you should be deploying autonomous agents in 2026.
+
+## The Stack Is Assembling in the Right Order, Mostly
+
+IBM's governance stack is being built in roughly the right sequence. Identity first — you need to know what's running before you can govern it. Then distribution and security certification — standardizing the terms on which agents enter enterprise environments. These are real problems with real infrastructure behind the solutions.
+
+The gap is not a gap in IBM's execution. It's a gap in what the enterprise AI market has agreed to measure. The certification vocabulary is being written now, institution by institution, without a shared standard for what "certified" actually covers. IBM defines it one way. The next vendor will define it another. The enterprise buyer will end up managing a portfolio of incompatible certification claims with no common reference point.
+
+That common reference point — task-level performance data, measured independently, against real enterprise workloads — is what turns a certified agent catalog into a fleet you can actually depend on. The IBM-AWS announcement is genuine progress toward the enterprise agent infrastructure this industry needs. The word "certified" has earned a place in the vocabulary.
+
+It hasn't yet earned the full weight it's being asked to carry.
+
+---
+
+<MatrixPills />
